@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeans Style — Demo Landing Page Di Động (Thiết kế bởi SONAR)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --indigo: #1d4ed8;
+      --indigo-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --ok: #15803d;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+    .demo-banner {
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1px solid #fcd34d;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .hero {
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      padding: 24px 18px 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .hero-illustration {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+    .stat-box strong { display: block; font-size: 15px; color: #fde68a; }
+    .stat-box span { font-size: 11px; color: #e2e8f0; }
+
+    .section { padding: 20px 18px; border-bottom: 1px solid var(--border); }
+    .section h2 { font-size: 18px; margin-bottom: 6px; color: var(--bg); }
+    .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .sku-grid { display: grid; gap: 12px; }
+    .sku-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .sku-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .sku-card p { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .price { font-size: 16px; font-weight: 800; color: var(--indigo); }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-accent { background: var(--accent); color: #111827; width: 100%; padding: 12px; font-size: 14px; }
+    .btn-outline { background: #fff; color: var(--indigo); border: 1px solid var(--indigo); }
+
+    .calc-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .size-result {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #93c5fd;
+      font-size: 13px;
+      display: none;
+    }
+    .size-result strong { color: var(--indigo); font-size: 16px; }
+
+    .order-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .order-preview {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .shop-footer {
+      padding: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      z-index: 40;
+    }
+    .sticky-bar a, .sticky-bar button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Bản Demo Minh Họa do SONAR thiết kế riêng cho Jeans Style — Không phải website chính thức của shop
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">55 ĐỘI CẤN, BA ĐÌNH, HÀ NỘI</span>
+      <h1>Quần Jean Nam Đứng Form — Chỉ Từ 200.000đ</h1>
+      <p>Chất denim co giãn nhẹ, đường chỉ chắc chắn, mặc đi làm hay đi chơi đều gọn dáng. Giao thử tận nơi hoặc ghé thử trực tiếp tại 55 Đội Cấn.</p>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="12" fill="#1E293B"/>
+          <path d="M20 12H44L48 52H35L32 31L29 52H16L20 12Z" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+          <path d="M20 18H44" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 2"/>
+        </svg>
+        <div>
+          <div style="font-weight:700;font-size:14px;">Bản Nâng Cấp Di Động HTTPS</div>
+          <div style="font-size:12px;color:#cbd5e1;">Thay thế trang catalog cũ: tải tức thì &lt;1 giây trên 4G, tích hợp tính size &amp; chốt đơn 1 chạm.</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box"><strong>200k–350k</strong><span>Giá hợp lý</span></div>
+        <div class="stat-box"><strong>Size 28–34</strong><span>Đủ form chuẩn</span></div>
+        <div class="stat-box"><strong>COD / Shop</strong><span>Kiểm hàng mới trả</span></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Mẫu Bán Chạy Tại Jeans Style</h2>
+      <p class="section-sub">Chọn nhanh mẫu để điền sẵn vào phiếu đặt hàng bên dưới.</p>
+      <div class="sku-grid">
+        <div class="sku-card">
+          <div>
+            <h3>Quần Jean Slim-Fit Xanh Indigo</h3>
+            <p>Form ôm gọn vừa phải, tôn dáng chân, dễ phối áo polo/thun.</p>
+            <div class="price">280.000đ</div>
+          </div>
+          <button class="btn btn-outline" onclick="selectProduct('Quần Jean Slim-Fit Xanh Indigo (280.000đ)')">Chọn</button>
+        </div>
+
+        <div class="sku-card">
+          <div>
+            <h3>Quần Jean Nam Đen Trơn Basic</h3>
+            <p>Vải denim cotton co giãn thoải mái cả ngày, ít nhăn.</p>
+            <div class="price">260.000đ</div>
+          </div>
+          <button class="btn btn-outline" onclick="selectProduct('Quần Jean Nam Đen Trơn Basic (260.000đ)')">Chọn</button>
+        </div>
+
+        <div class="sku-card">
+          <div>
+            <h3>Áo Sơ Mi Bò Nam Dài Tay</h3>
+            <p>Chất bò mềm, đứng cổ, mặc khoác ngoài hoặc đóng thùng đều hợp.</p>
+            <div class="price">250.000đ</div>
+          </div>
+          <button class="btn btn-outline" onclick="selectProduct('Áo Sơ Mi Bò Nam Dài Tay (250.000đ)')">Chọn</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tính Nhanh Size Chuẩn Trong 5 Giây</h2>
+      <p class="section-sub">Giảm tỷ lệ khách ngại nhắn hỏi size — tự gợi ý size quần trước khi bấm đặt.</p>
+      <div class="calc-box">
+        <div class="input-row">
+          <div>
+            <label for="height">Chiều cao (cm)</label>
+            <input id="height" type="number" min="150" max="195" value="170" />
+          </div>
+          <div>
+            <label for="weight">Cân nặng (kg)</label>
+            <input id="weight" type="number" min="45" max="105" value="65" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="calcSize()">Gợi Ý Size Phù Hợp</button>
+        <div id="sizeResult" class="size-result"></div>
+      </div>
+    </section>
+
+    <section class="section" id="orderSection">
+      <h2>Tạo Tin Nhắn Đặt Hàng Nhanh (Chế Độ Demo)</h2>
+      <p class="section-sub">Tạo sẵn nội dung đặt hàng để khách gửi ngay qua Messenger/Zalo mà không phải gõ lại.</p>
+      <div class="order-box">
+        <div style="margin-bottom:10px;">
+          <label for="productSelect">Sản phẩm chọn</label>
+          <select id="productSelect">
+            <option>Quần Jean Slim-Fit Xanh Indigo (280.000đ)</option>
+            <option>Quần Jean Nam Đen Trơn Basic (260.000đ)</option>
+            <option>Áo Sơ Mi Bò Nam Dài Tay (250.000đ)</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <div>
+            <label for="sizeSelect">Size</label>
+            <select id="sizeSelect">
+              <option>28</option>
+              <option>29</option>
+              <option selected>30</option>
+              <option>31</option>
+              <option>32</option>
+              <option>34</option>
+            </select>
+          </div>
+          <div>
+            <label for="qtySelect">Số lượng</label>
+            <select id="qtySelect">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="buildOrder()">Tạo Phiếu Chốt Đơn Demo</button>
+        <div id="orderPreview" class="order-preview"></div>
+      </div>
+    </section>
+
+    <footer class="shop-footer">
+      <strong>Thông tin cửa hàng mẫu tham chiếu công khai:</strong><br />
+      Jeans Style — Số 55 Đội Cấn, Ba Đình, Hà Nội | SĐT: 0983 254 657 / 0988 084 657.<br />
+      <em>Lưu ý: Trang này là mẫu giao diện minh họa tĩnh chạy offline của SONAR, không gửi dữ liệu đặt hàng thật.</em>
+    </footer>
+  </main>
+
+  <div class="sticky-bar">
+    <a class="btn btn-outline" href="tel:0983254657">Gọi 0983 254 657</a>
+    <button class="btn btn-primary" onclick="document.getElementById('orderSection').scrollIntoView({behavior:'smooth'})">Chốt Đơn Nhanh</button>
+  </div>
+
+  <script>
+    function selectProduct(name) {
+      document.getElementById('productSelect').value = name;
+      document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calcSize() {
+      const h = parseInt(document.getElementById('height').value, 10) || 170;
+      const w = parseInt(document.getElementById('weight').value, 10) || 65;
+      let size = '30';
+      if (w < 54) size = '28';
+      else if (w <= 60) size = '29';
+      else if (w <= 66) size = '30';
+      else if (w <= 72) size = '31';
+      else if (w <= 79) size = '32';
+      else size = '34';
+
+      const fitNote = h >= 176 && w < 66
+        ? 'Dáng cao gầy — nên chọn ống suông vừa hoặc tăng 1 size nếu thích thoải mái.'
+        : 'Tỷ lệ cân đối với form Slim-Fit tiêu chuẩn của Jeans Style.';
+
+      const el = document.getElementById('sizeResult');
+      el.style.display = 'block';
+      el.innerHTML = 'Size gợi ý: <strong>Size ' + size + '</strong><br><span>' + fitNote + '</span>';
+      document.getElementById('sizeSelect').value = size;
+    }
+
+    function buildOrder() {
+      const p = document.getElementById('productSelect').value;
+      const s = document.getElementById('sizeSelect').value;
+      const q = document.getElementById('qtySelect').value;
+      const msg =
+        '[MẪU ĐƠN DEMO — KHÔNG GỬI THẬT]\n' +
+        'Chào Jeans Style (55 Đội Cấn), mình muốn đặt:\n' +
+        '- Sản phẩm: ' + p + '\n' +
+        '- Size: ' + s + ' | Số lượng: ' + q + '\n' +
+        '- Nhờ shop tư vấn thêm màu & báo phí ship giúp mình nhé!';
+      const box = document.getElementById('orderPreview');
+      box.style.display = 'block';
+      box.textContent = msg;
+    }
+  </script>
+</body>
+</html>

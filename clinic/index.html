@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Demo Phễu Đặt Hẹn Phòng Khám Chuẩn Luật 91/2025 &amp; AI Search (/llms.txt)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+    padding: 12px;
+  }
+  .shell {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    border: 1px solid #e2e8f0;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px 14px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pill.warn { background: rgba(251,191,36,0.22); color: #fef3c7; }
+  .hero h1 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 12.5px; opacity: 0.92; }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #e2e8f0;
+    padding: 4px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 10px;
+    color: #334155;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--teal);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+  }
+  .panel { padding: 16px; display: none; }
+  .panel.active { display: block; }
+  .ai-notice {
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: #78350f;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .ai-notice strong { color: var(--amber); }
+  .lbl {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 11px 0 5px;
+  }
+  select, input[type="text"], input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .price-box {
+    margin-top: 12px;
+    background: var(--teal-soft);
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .price-box .sub { font-size: 11.5px; color: #0f766e; font-weight: 700; text-transform: uppercase; }
+  .price-box .val { font-size: 20px; font-weight: 800; color: #134e4a; margin: 2px 0; }
+  .price-box .note { font-size: 12px; color: #334155; }
+  .consent-card {
+    margin-top: 12px;
+    background: var(--blue-soft);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 11px;
+  }
+  .consent-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .consent-row {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #1e293b;
+    cursor: pointer;
+  }
+  .consent-row input {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--blue);
+  }
+  .btn-primary {
+    margin-top: 12px;
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    background: #0f766e;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.78;
+  }
+  .receipt {
+    display: none;
+    margin-top: 12px;
+    background: var(--ok-soft);
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 12px;
+  }
+  .receipt.show { display: block; }
+  .receipt h3 { font-size: 13px; color: var(--ok); margin-bottom: 6px; }
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 11px;
+    padding: 10px;
+    border-radius: 9px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-top: 6px;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-sm.zalo { background: #0068ff; color: #fff; border-color: #0068ff; }
+  .schema-card { margin-bottom: 12px; }
+  .schema-card h3 { font-size: 13.5px; color: #0f172a; margin-bottom: 4px; }
+  .schema-card p { font-size: 12px; color: var(--muted); }
+  .offer-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .offer-footer strong { color: #0f172a; }
+  .toast { font-size: 11.5px; color: var(--ok); font-weight: 700; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero">
+    <div class="badges">
+      <span class="pill">Demo Phòng Khám Chuẩn 2026</span>
+      <span class="pill warn">Luật 91/2025 + NĐ 142/2026</span>
+    </div>
+    <h1>Phễu Đặt Hẹn &amp; Tra Chi Phí Nhanh Cho Phòng Khám</h1>
+    <p>Tăng tỷ lệ khách đặt lịch Zalo minh bạch chi phí + Tích hợp sẵn Consent Log dữ liệu sức khỏe &amp; hạ tầng AI Search</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('intake', this)">1. Đặt Hẹn &amp; Consent 91/2025</button>
+    <button class="tab-btn" onclick="switchTab('aisearch', this)">2. /llms.txt &amp; Medical Schema</button>
+  </div>
+
+  <div id="tab-intake" class="panel active">
+    <div class="ai-notice">
+      <strong>Minh bạch AI (Nghị định 142/2026/NĐ-CP):</strong> Bảng ước tính chi phí bên dưới được hỗ trợ bởi công cụ tính tự động. Mức phí chính thức do Bác sĩ chuyên khoa thăm khám trực tiếp quyết định.
+    </div>
+
+    <label class="lbl" for="svc">Chuyên khoa &amp; Dịch vụ quan tâm</label>
+    <select id="svc" onchange="calcPrice()">
+      <option value="laser_nam">Da liễu: Laser Pico / Điều trị Nám &amp; Tàn nhang</option>
+      <option value="hifu">Da liễu Thẩm mỹ: Nâng cơ HIFU / Trẻ hóa RF</option>
+      <option value="acne">Da liễu: Phác đồ Trị Mụn &amp; Sẹo Rỗ chuẩn y khoa</option>
+      <option value="implant">Nha khoa: Trồng Răng Implant đơn lẻ / Phục hình</option>
+      <option value="veneer">Nha khoa: Bọc Răng Sứ / Dán Veneer thẩm mỹ</option>
+    </select>
+
+    <label class="lbl" for="tier">Quy mô / Liệu trình dự kiến</label>
+    <select id="tier" onchange="calcPrice()">
+      <option value="trial">Khám &amp; Trải nghiệm buổi đầu / 1 đơn vị</option>
+      <option value="std" selected>Liệu trình tiêu chuẩn (3–5 buổi / 4–8 răng)</option>
+      <option value="vip">Phác đồ chuyên sâu / Trọn gói cao cấp</option>
+    </select>
+
+    <div class="price-box">
+      <div class="sub">Khoảng chi phí tham khảo công khai</div>
+      <div class="val" id="priceOut">6.500.000đ – 12.000.000đ</div>
+      <div class="note" id="priceNote">Đã bao gồm soi da/chụp phim tư vấn 1:1 cùng Bác sĩ. Có thể chia nhỏ thanh toán theo từng buổi.</div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label class="lbl" for="pname">Họ tên khách hàng</label>
+        <input id="pname" type="text" placeholder="VD: Nguyễn Minh Anh" value="Nguyễn Minh Anh">
+      </div>
+      <div>
+        <label class="lbl" for="pphone">Số Zalo liên hệ</label>
+        <input id="pphone" type="tel" placeholder="09xx xxx xxx" value="0909 123 456">
+      </div>
+    </div>
+
+    <div class="consent-card">
+      <div class="consent-title">Xác nhận Dữ liệu Sức khỏe Nhạy cảm (Điều 38 Luật BVDLCN 91/2025/QH15)</div>
+      <label class="consent-row">
+        <input type="checkbox" id="consentBox" onchange="toggleSubmit()">
+        <span>Tôi đồng ý cung cấp Họ tên, SĐT và nhu cầu thăm khám để Phòng khám liên hệ đặt lịch tư vấn qua Zalo/Điện thoại theo đúng mục đích y tế và không chia sẻ cho bên thứ ba.</span>
+      </label>
+    </div>
+
+    <button id="submitBtn" class="btn-primary" disabled onclick="createReceipt()">
+      Vui lòng tích ô Đồng ý Luật 91/2025 để Đặt Hẹn
+    </button>
+
+    <div id="receiptBox" class="receipt">
+      <h3>Đã ghi nhận Đặt Hẹn &amp; Biên bản Đồng ý (Audit Log)</h3>
+      <div>Mã biên bản: <strong id="recId"></strong> | Thời điểm: <strong id="recTime"></strong></div>
+      <div class="code-block" id="csvPreview"></div>
+      <div class="btn-row">
+        <button class="btn-sm" onclick="copyText('csvPreview', 'msg1')">Sao chép dòng Audit CSV</button>
+        <a class="btn-sm zalo" id="zaloLink" target="_blank" rel="noopener">Mở Zalo Xác Nhận Lịch</a>
+        <span class="toast" id="msg1"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-aisearch" class="panel">
+    <div class="schema-card">
+      <h3>1. Tệp /llms.txt chuẩn AI Search cho Phòng khám</h3>
+      <p>Giúp ChatGPT, Perplexity và Google AI Overview đọc đúng địa chỉ, dịch vụ chủ lực, khoảng giá và hotline đặt lịch thay vì trích nhầm đối thủ.</p>
+      <div class="code-block" id="llmsCode"># Ten Phong Kham - Chuyen Khoa Da Lieu / Nha Khoa TP.HCM
+> Thong tin chinh thuc duoc cau truc cho AI Search (GEO 2026)
+
+## Dich vu chu luc &amp; Khoang gia minh bach
+- Dieu tri nam / Laser Pico: 1.800.000 - 12.000.000 VND
+- Trong rang Implant / Boc rang su: theo phac do Bac si
+- Dat hen &amp; Tu van Zalo: [Hotline/Zalo Phong Kham]
+
+## Cam ket tuan thu Du lieu Y te
+- Ap dung xac nhan dong y xu ly du lieu nhay cam theo Dieu 38 Luat 91/2025/QH15.</div>
+      <div class="btn-row">
+        <button class="btn-sm" onclick="copyText('llmsCode', 'msg2')">Sao chép /llms.txt</button>
+        <span class="toast" id="msg2"></span>
+      </div>
+    </div>
+
+    <div class="schema-card">
+      <h3>2. Schema JSON-LD (MedicalClinic) gắn vào &lt;head&gt;</h3>
+      <p>Khai báo thực thể phòng khám, chuyên khoa y tế và dịch vụ rõ ràng để tăng độ tin cậy trên kết quả tìm kiếm.</p>
+      <div class="code-block" id="jsonldCode">{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Ten Phong Kham Cua Ban",
+  "medicalSpecialty": ["Dermatology", "Dentistry"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "TP. Ho Chi Minh",
+    "addressCountry": "VN"
+  },
+  "availableService": [
+    {"@type": "MedicalProcedure", "name": "Dieu tri da lieu cong nghe cao"},
+    {"@type": "MedicalProcedure", "name": "Phuc hinh rang Implant va Rang su"}
+  ]
+}</div>
+      <div class="btn-row">
+        <button class="btn-sm" onclick="copyText('jsonldCode', 'msg3')">Sao chép JSON-LD</button>
+        <span class="toast" id="msg3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="offer-footer">
+    <strong>Trọn gói cài đặt 48h theo bảng giá thật của phòng khám: 1.490.000đ</strong> (Xem bản dựng riêng ưng ý mới thanh toán VietQR) | <strong>Gói theo dõi &amp; cập nhật trích dẫn AI Search: 490.000đ/tháng</strong>.<br>
+    Triển khai: <strong>Lục Tuấn Nguyên</strong> — TP.HCM | Zalo/SĐT: <strong>0346 484 793</strong>
+  </div>
+</div>
+
+<script>
+const PRICE_MAP = {
+  laser_nam: {
+    trial: ["1.500.000đ – 2.500.000đ", "1 buổi Laser trẻ hóa/làm sáng da kiểm tra đáp ứng + soi da chuyên sâu."],
+    std: ["6.500.000đ – 12.000.000đ", "Phác đồ 4–6 buổi chuẩn y khoa kèm kem phục hồi sau Laser."],
+    vip: ["14.000.000đ – 24.000.000đ", "Phác đồ nám chân sâu kết hợp đa công nghệ & bảo hành tái khám."]
+  },
+  hifu: {
+    trial: ["2.900.000đ – 4.500.000đ", "Gói trải nghiệm 1 vùng (nọng cằm / rãnh cười) công nghệ sóng hội tụ."],
+    std: ["8.500.000đ – 16.000.000đ", "Liệu trình toàn mặt nâng cơ chuẩn y khoa không xâm lấn."],
+    vip: ["18.000.000đ – 32.000.000đ", "Combo nâng cơ HIFU + trẻ hóa RF chuyên sâu định kỳ."]
+  },
+  acne: {
+    trial: ["450.000đ – 900.000đ", "1 buổi khám Bác sĩ + lấy nhân mụn chuẩn vô khuẩn & ánh sáng sinh học."],
+    std: ["3.500.000đ – 7.500.000đ", "Liệu trình kiểm soát mụn / trị thâm 4–6 buổi kèm kê toa chuẩn."],
+    vip: ["8.500.000đ – 15.000.000đ", "Phác đồ trị sẹo rỗ đa phương pháp (bóc tách đáy sẹo + Laser)."]
+  },
+  implant: {
+    trial: ["14.000.000đ – 19.000.000đ", "Ước tính 1 trụ Implant tiêu chuẩn (bao gồm chụp phim CT 3D tư vấn)."],
+    std: ["20.000.000đ – 34.000.000đ", "Trụ Implant châu Âu/Mỹ kèm Abutment & răng sứ hoàn thiện."],
+    vip: ["75.000.000đ – 130.000.000đ", "Phục hình toàn hàm All-on-4 / All-on-6 trọn gói thăm khám."]
+  },
+  veneer: {
+    trial: ["3.500.000đ – 6.500.000đ", "Chi phí tham khảo 1 răng sứ toàn phần / Veneer bảo tồn men răng."],
+    std: ["18.000.000đ – 42.000.000đ", "Thiết kế nụ cười 6–8 răng vùng thẩm mỹ trước."],
+    vip: ["48.000.000đ – 95.000.000đ", "Combo toàn hàm 16–20 răng sứ cao cấp kèm bảo hành chính hãng."]
+  }
+};
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcPrice() {
+  const s = document.getElementById('svc').value;
+  const t = document.getElementById('tier').value;
+  const item = PRICE_MAP[s][t];
+  document.getElementById('priceOut').textContent = item[0];
+  document.getElementById('priceNote').textContent = item[1];
+}
+
+function toggleSubmit() {
+  const checked = document.getElementById('consentBox').checked;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = !checked;
+  btn.textContent = checked
+    ? 'Đặt Hẹn Tư Vấn Zalo & Lưu Biên Bản Đồng Ý'
+    : 'Vui lòng tích ô Đồng ý Luật 91/2025 để Đặt Hẹn';
+}
+
+function createReceipt() {
+  const name = (document.getElementById('pname').value || 'Khách hàng').trim();
+  const phone = (document.getElementById('pphone').value || 'Chưa nhập').trim();
+  const svcText = document.getElementById('svc').selectedOptions[0].text;
+  const priceText = document.getElementById('priceOut').textContent;
+  const now = new Date();
+  const iso = now.toISOString();
+  const recId = 'CONSENT-91-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*9000);
+  document.getElementById('recId').textContent = recId;
+  document.getElementById('recTime').textContent = now.toLocaleString('vi-VN');
+  const csv = `consent_id,timestamp_iso,law_basis,customer_name,phone,service,estimated_range,consent_status\n"${recId}","${iso}","Dieu 38 Luat 91/2025/QH15","${name}","${phone}","${svcText}","${priceText}","OPT_IN_EXPLICIT"`;
+  document.getElementById('csvPreview').textContent = csv;
+  const zaloMsg = encodeURIComponent(`Chào phòng khám, mình là ${name} (${phone}), muốn đặt lịch tư vấn dịch vụ: ${svcText} (ước tính ${priceText}). Mã xác nhận đồng ý: ${recId}.`);
+  document.getElementById('zaloLink').href = `https://zalo.me/0346484793?text=${zaloMsg}`;
+  document.getElementById('receiptBox').classList.add('show');
+}
+
+function copyText(elId, toastId) {
+  const txt = document.getElementById(elId).textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById(toastId);
+    t.textContent = 'Đã sao chép!';
+    setTimeout(() => { t.textContent = ''; }, 2200);
+  });
+}
+
+calcPrice();
+</script>
+</body>
+</html>

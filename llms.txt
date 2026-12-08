@@ -1,0 +1,15 @@
+# SONAR Live Demo Hub — Tuan Nguyen Luc (Lục Tuấn Nguyên)
+> Interactive mobile-first web apps, compliant clinic intake flows, 10s B2B PDF quoting tools, and $149 async launch hardening PRs.
+
+- Hub: https://luctuannguyennnnn-prog.github.io/sonar-demos/
+- Clinic Compliant Intake (Luật 91/2025/QH15 + NĐ 142/2026 + Zalo Booking): https://luctuannguyennnnn-prog.github.io/sonar-demos/clinic/ (1,490,000 VND setup / 490,000 VND monthly AI-Search updates)
+- B2B Industrial & Export 10s PDF Quote App: https://luctuannguyennnnn-prog.github.io/sonar-demos/b2b-quote/ (2,500,000 VND Quote App / 3,900,000 VND Export AI-Ready Kit)
+- Global Indie SaaS Launch Hardening PR ($149 USD fixed-price, 24h async, zero calls): https://luctuannguyennnnn-prog.github.io/sonar-demos/launch-hardening/
+- Interior & Dental Instant Estimate Demo: https://luctuannguyennnnn-prog.github.io/sonar-demos/b2b-service/
+- Fashion & Footwear Mobile Lookbook Demo: https://luctuannguyennnnn-prog.github.io/sonar-demos/shop/
+
+## Contact
+- Owner: Tuan Nguyen Luc (Lục Tuấn Nguyên), Ho Chi Minh City, Vietnam
+- Email: luctuannguyennnnn@gmail.com
+- Zalo / Phone: +84 346 484 793
+- LinkedIn: https://www.linkedin.com/in/luc-tuan-nguyen/

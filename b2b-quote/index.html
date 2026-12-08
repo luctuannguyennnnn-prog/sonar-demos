@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Web App Xuất Báo Giá PDF B2B Trong 10 Giây — Thiết Bị Công Nghiệp, PCCC &amp; Xuất Khẩu</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --navy: #1e3a8a;
+    --accent: #0284c7;
+    --soft: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 16px;
+  }
+  .layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  }
+  .hdr {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .hdr .tag { font-size: 11px; font-weight: 700; opacity: 0.85; text-transform: uppercase; letter-spacing: .4px; }
+  .hdr h1 { font-size: 17px; font-weight: 800; margin-top: 2px; }
+  .lbl { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .sku-item {
+    display: grid;
+    grid-template-columns: 1fr 68px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 12.5px;
+  }
+  .sku-item:last-child { border-bottom: 0; }
+  .sku-name { font-weight: 700; color: #0f172a; }
+  .sku-meta { font-size: 11.5px; color: var(--muted); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-print { background: var(--navy); color: #fff; }
+  .btn-zalo { background: #0068ff; color: #fff; }
+  .toast { font-size: 12px; color: #15803d; font-weight: 700; margin-top: 6px; min-height: 16px; }
+  .offer-box {
+    margin-top: 12px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 11.5px;
+    color: #0c4a6e;
+  }
+
+  /* Printable A4 Sheet */
+  .sheet {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.08);
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2.5px solid var(--navy);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .co-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .co-sub { font-size: 12px; color: var(--muted); }
+  .q-title { text-align: right; }
+  .q-title h2 { font-size: 18px; font-weight: 900; color: #0f172a; }
+  .q-title div { font-size: 12px; color: var(--muted); }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--soft);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 9px;
+    vertical-align: top;
+  }
+  .num { text-align: right; white-space: nowrap; }
+  .totals {
+    margin-left: auto;
+    width: 310px;
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .t-row { display: flex; justify-content: space-between; padding: 4px 0; }
+  .t-row.grand {
+    border-top: 2px solid var(--navy);
+    margin-top: 6px;
+    padding-top: 7px;
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .terms {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--navy);
+    padding: 9px 12px;
+  }
+  .signs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12.5px;
+  }
+  .signs .role { font-weight: 800; color: #0f172a; }
+  .signs .hint { font-size: 11px; color: var(--muted); margin-top: 38px; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print { display: none !important; }
+    .layout { display: block; max-width: 100%; }
+    .sheet { border: 0; box-shadow: none; padding: 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="panel no-print">
+    <div class="hdr">
+      <div class="tag">Zero-ERP B2B Sales Tool</div>
+      <h1>Tạo Báo Giá PDF B2B Trong 10 Giây</h1>
+    </div>
+
+    <label class="lbl" for="preset">Chọn ngành hàng mẫu của công ty</label>
+    <select id="preset" onchange="loadPreset()">
+      <option value="pump">1. Máy bơm &amp; Động cơ công nghiệp (Teco / Pentax / Ebara)</option>
+      <option value="pccc">2. Thiết bị PCCC &amp; Van công nghiệp công trình</option>
+      <option value="export">3. Bao bì Carton &amp; Gỗ xuất khẩu (MOQ / Bậc thang)</option>
+    </select>
+
+    <label class="lbl" for="buyerName">Tên Công ty / Nhà thầu nhận báo giá</label>
+    <input id="buyerName" type="text" value="Công ty TNHH Cơ Điện Minh Phát" oninput="renderQuote()">
+
+    <label class="lbl" for="projectName">Công trình / Ghi chú giao hàng</label>
+    <input id="projectName" type="text" value="Dự án Nhà xưởng KCN Tân Bình — Giao hàng tận nơi" oninput="renderQuote()">
+
+    <label class="lbl">Nhập nhanh số lượng từng mã hàng (từ Excel danh mục)</label>
+    <div id="skuList"></div>
+
+    <div class="row2">
+      <div>
+        <label class="lbl" for="discPct">Chiết khấu đại lý (%)</label>
+        <input id="discPct" type="number" min="0" max="40" value="5" oninput="renderQuote()">
+      </div>
+      <div>
+        <label class="lbl" for="vatPct">Thuế VAT (%)</label>
+        <select id="vatPct" onchange="renderQuote()">
+          <option value="8" selected>VAT 8% (Ưu đãi)</option>
+          <option value="10">VAT 10% (Chuẩn)</option>
+          <option value="0">VAT 0% (Xuất khẩu)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-print" onclick="window.print()">In / Xuất PDF A4 Ngay</button>
+      <button class="btn btn-zalo" onclick="copyZalo()">Sao Chép Gửi Zalo</button>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <div class="offer-box">
+      <strong>Triển khai Web App Báo Giá riêng theo file Excel mã hàng của Quý công ty (0đ phí máy chủ hàng tháng): 2.500.000đ</strong> | <strong>Gói Hồ sơ Xuất khẩu B2B chuẩn AI Search quốc tế (/llms.txt + Manufacturer Schema tiếng Anh): 3.900.000đ</strong>.<br>
+      Liên hệ: <strong>Lục Tuấn Nguyên</strong> — TP.HCM | Zalo/SĐT: <strong>0346 484 793</strong>
+    </div>
+  </div>
+
+  <div class="sheet" id="quoteSheet">
+    <div class="q-top">
+      <div>
+        <div class="co-name" id="sellerName">CÔNG TY CỔ PHẦN THIẾT BỊ CÔNG NGHIỆP MẪU</div>
+        <div class="co-sub" id="sellerSub">TP. Hồ Chí Minh | MST: [Điền MST công ty] | Hotline: [Số kinh doanh]</div>
+      </div>
+      <div class="q-title">
+        <h2>BẢNG BÁO GIÁ</h2>
+        <div id="quoteMeta">Số: BG-20261208 | Hiệu lực: 15 ngày</div>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div><strong>Kính gửi:</strong> <span id="outBuyer"></span></div>
+      <div><strong>Dự án / Giao nhận:</strong> <span id="outProj"></span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã / Tên hàng hóa &amp; Quy cách</th>
+          <th>ĐVT</th>
+          <th class="num">SL</th>
+          <th class="num">Đơn giá (VNĐ)</th>
+          <th class="num">Thành tiền (VNĐ)</th>
+        </tr>
+      </thead>
+      <tbody id="quoteBody"></tbody>
+    </table>
+
+    <div class="totals">
+      <div class="t-row"><span>Cộng tiền hàng:</span><strong id="subTotal">0đ</strong></div>
+      <div class="t-row"><span>Chiết khấu (<span id="outDiscPct">0</span>%):</span><strong id="discVal">0đ</strong></div>
+      <div class="t-row"><span>Thuế GTGT (<span id="outVatPct">8</span>%):</span><strong id="vatVal">0đ</strong></div>
+      <div class="t-row grand"><span>TỔNG THANH TOÁN:</span><span id="grandTotal">0đ</span></div>
+    </div>
+
+    <div class="terms" id="termsBox"></div>
+
+    <div class="signs">
+      <div>
+        <div class="role">XÁC NHẬN BÊN MUA</div>
+        <div class="hint">(Ký &amp; ghi rõ họ tên)</div>
+      </div>
+      <div>
+        <div class="role">ĐẠI DIỆN BÊN BÁN</div>
+        <div class="hint">(Ký, đóng dấu &amp; gửi PDF qua Zalo)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = {
+  pump: {
+    seller: "ĐƠN VỊ PHÂN PHỐI MÁY BƠM & ĐỘNG CƠ CÔNG NGHIỆP (MẪU)",
+    terms: "Bảo hành chính hãng 12 tháng theo tiêu chuẩn nhà sản xuất. Giao hàng tại TP.HCM/Bình Dương trong 24–48h. Thanh toán chuyển khoản khi xác nhận giao hàng.",
+    items: [
+      { code: "TECO-3P-5HP", name: "Động cơ điện Teco 3 pha 5HP (3.7kW) chân đế B3", unit: "Cái", price: 5450000, qty: 2 },
+      { code: "PENTAX-CM50", name: "Máy bơm ly tâm trục ngang Pentax CM 50-160A", unit: "Chiếc", price: 14200000, qty: 1 },
+      { code: "EBARA-3M40", name: "Máy bơm đầu Inox Ebara 3M 40-160/3.0 thực phẩm/hóa chất", unit: "Chiếc", price: 16800000, qty: 1 },
+      { code: "VAN-KHOA-DN50", name: "Bộ mặt bích + van một chiều gang DN50 chuẩn JIS10K", unit: "Bộ", price: 1150000, qty: 2 }
+    ]
+  },
+  pccc: {
+    seller: "NHÀ CUNG CẤP VẬT TƯ PCCC & VAN CÔNG NGHIỆP (MẪU)",
+    terms: "Đầy đủ CO/CQ & tem kiểm định PCCC theo quy định hiện hành. Giao hàng công trình trong 24h tại TP.HCM & các tỉnh lân cận.",
+    items: [
+      { code: "HOCHIKI-SLV24N", name: "Đầu báo khói quang Hochiki kèm đế chuẩn UL/FM", unit: "Cái", price: 520000, qty: 15 },
+      { code: "PCCC-ABC-8KG", name: "Bình chữa cháy bột ABC 8kg có tem kiểm định BCA", unit: "Bình", price: 460000, qty: 10 },
+      { code: "VAN-CONG-DN100", name: "Van cổng ty nổi kèm công tắc giám sát PCCC DN100", unit: "Cái", price: 3850000, qty: 2 },
+      { code: "CUON-VOI-D65", name: "Vòi chữa cháy D65 20m chịu áp lực 16 bar + khớp nối", unit: "Cuộn", price: 680000, qty: 6 }
+    ]
+  },
+  export: {
+    seller: "NHÀ MÁY SẢN XUẤT BAO BÌ CARTON & GỖ XUẤT KHẨU (MẪU)",
+    terms: "Áp dụng đơn giá MOQ bậc thang từ xưởng. Hỗ trợ giao hàng FOB Cảng Cát Lái / Cái Mép hoặc giao kho Bình Dương – TP.HCM.",
+    items: [
+      { code: "CARTON-5LOP-EXP", name: "Thùng Carton 5 lớp sóng BC xuất khẩu (60x40x40cm, in Flexo)", unit: "Thùng", price: 24500, qty: 1000 },
+      { code: "PALLET-KD-HT", name: "Pallet gỗ thông xẻ sấy khử trùng ISPM 15 (1100x1100mm)", unit: "Cái", price: 265000, qty: 120 },
+      { code: "PE-QUAN-23MIC", name: "Màng PE quấn pallet công nghiệp 23mic (cuộn 3.5kg)", unit: "Cuộn", price: 185000, qty: 30 }
+    ]
+  }
+};
+
+let currentItems = [];
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('vi-VN') + 'đ';
+}
+
+function loadPreset() {
+  const key = document.getElementById('preset').value;
+  const p = PRESETS[key];
+  currentItems = p.items.map(x => ({ ...x }));
+  document.getElementById('sellerName').textContent = p.seller;
+  document.getElementById('termsBox').innerHTML = '<strong>Điều khoản giao hàng &amp; thanh toán:</strong> ' + p.terms;
+  if (key === 'export') {
+    document.getElementById('vatPct').value = '0';
+    document.getElementById('buyerName').value = 'Global Import Buyer / Công ty Logistics Xuất khẩu';
+  }
+  const box = document.getElementById('skuList');
+  box.innerHTML = '';
+  currentItems.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'sku-item';
+    row.innerHTML = `
+      <div>
+        <div class="sku-name">${it.code} — ${it.name}</div>
+        <div class="sku-meta">${fmt(it.price)} / ${it.unit}</div>
+      </div>
+      <input type="number" min="0" value="${it.qty}" oninput="updateQty(${idx}, this.value)">
+    `;
+    box.appendChild(row);
+  });
+  renderQuote();
+}
+
+function updateQty(idx, val) {
+  currentItems[idx].qty = Math.max(0, Number(val) || 0);
+  renderQuote();
+}
+
+function renderQuote() {
+  document.getElementById('outBuyer').textContent = document.getElementById('buyerName').value;
+  document.getElementById('outProj').textContent = document.getElementById('projectName').value;
+  const discPct = Math.max(0, Math.min(40, Number(document.getElementById('discPct').value) || 0));
+  const vatPct = Number(document.getElementById('vatPct').value) || 0;
+
+  const tbody = document.getElementById('quoteBody');
+  tbody.innerHTML = '';
+  let stt = 0;
+  let sub = 0;
+  currentItems.forEach(it => {
+    if (it.qty <= 0) return;
+    stt++;
+    const lineTotal = it.qty * it.price;
+    sub += lineTotal;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${stt}</td>
+      <td><strong>${it.code}</strong><br>${it.name}</td>
+      <td>${it.unit}</td>
+      <td class="num">${it.qty.toLocaleString('vi-VN')}</td>
+      <td class="num">${fmt(it.price)}</td>
+      <td class="num"><strong>${fmt(lineTotal)}</strong></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const disc = sub * (discPct / 100);
+  const afterDisc = sub - disc;
+  const vat = afterDisc * (vatPct / 100);
+  const grand = afterDisc + vat;
+
+  document.getElementById('subTotal').textContent = fmt(sub);
+  document.getElementById('outDiscPct').textContent = discPct;
+  document.getElementById('discVal').textContent = '-' + fmt(disc);
+  document.getElementById('outVatPct').textContent = vatPct;
+  document.getElementById('vatVal').textContent = fmt(vat);
+  document.getElementById('grandTotal').textContent = fmt(grand);
+}
+
+function copyZalo() {
+  const buyer = document.getElementById('buyerName').value;
+  const lines = currentItems.filter(i => i.qty > 0).map(i => `- ${i.code} (${i.qty} ${i.unit}): ${fmt(i.qty * i.price)}`);
+  const grand = document.getElementById('grandTotal').textContent;
+  const msg = `BÁO GIÁ NHANH GỬI ${buyer}\n${lines.join('\n')}\nTổng thanh toán (đã tính CK & VAT): ${grand}\nLiên hệ xác nhận đơn & xuất PDF có dấu.`;
+  navigator.clipboard.writeText(msg).then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = 'Đã sao chép tóm tắt báo giá để dán thẳng vào Zalo!';
+    setTimeout(() => { t.textContent = ''; }, 2600);
+  });
+}
+
+loadPreset();
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Demo Công Cụ Dự Toán &amp; Đặt Lịch Di Động Tải &lt;1s — Nội Thất &amp; Nha Khoa</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --p1: #0f766e;
+    --p1-soft: #f0fdfa;
+    --p2: #1d4ed8;
+    --p2-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 12px;
+  }
+  .shell {
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    border: 1px solid #e2e8f0;
+  }
+  .top {
+    background: linear-gradient(135deg, #0f172a, #0f766e);
+    color: #fff;
+    padding: 16px 16px 14px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .top h1 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .top p { font-size: 12.5px; opacity: 0.9; }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #e2e8f0;
+    padding: 4px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 9px;
+    color: #334155;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--p1);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+  }
+  .tab-btn.active.dental { color: var(--p2); }
+  .panel { padding: 16px; display: none; }
+  .panel.active { display: block; }
+  .lbl {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 12px 0 6px;
+  }
+  .lbl:first-child { margin-top: 0; }
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+  .range-wrap {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 9px;
+  }
+  .range-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--p1); }
+  .chips { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .chip.on {
+    border-color: var(--p1);
+    background: var(--p1-soft);
+    font-weight: 700;
+  }
+  .chip.on.dental {
+    border-color: var(--p2);
+    background: var(--p2-soft);
+  }
+  .quote-box {
+    margin-top: 14px;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .quote-sub { font-size: 11.5px; color: #cbd5e1; }
+  .quote-val { font-size: 20px; font-weight: 800; color: #5eead4; margin: 3px 0; }
+  .quote-val.dental { color: #93c5fd; }
+  .quote-note { font-size: 11.5px; color: #e2e8f0; }
+  .msg-preview {
+    margin-top: 10px;
+    width: 100%;
+    min-height: 76px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    border-radius: 9px;
+    border: 1px dashed #94a3b8;
+    background: #f8fafc;
+    color: #0f172a;
+    resize: vertical;
+    font-family: inherit;
+  }
+  .btn-cta {
+    margin-top: 10px;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: #0f766e;
+    cursor: pointer;
+  }
+  .btn-cta.dental { background: #1d4ed8; }
+  .toast {
+    display: none;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 7px;
+    border-radius: 7px;
+  }
+  .foot {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <span class="pill">DEMO TRANG CHỐT KHÁCH DI ĐỘNG &lt;1s</span>
+    <h1>Ước Tính Chi Phí &amp; Đặt Hẹn Zalo 1 Chạm</h1>
+    <p>Mở trực tiếp trên điện thoại · Khách tự tính mức dự kiến trước khi nhắn tin, giảm hỏi giá rỗng.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('int', this)">1. Nội Thất (Dự Toán)</button>
+    <button class="tab-btn" onclick="switchTab('den', this)">2. Nha Khoa (Đặt Lịch)</button>
+  </div>
+
+  <div id="tab-int" class="panel active">
+    <label class="lbl">Hạng mục công trình</label>
+    <select id="intType" onchange="calcInt()">
+      <option value="1">Nội thất Căn hộ Chung cư (Trọn gói)</option>
+      <option value="1.18">Nội thất Nhà phố / Biệt thự</option>
+      <option value="0.72">Combo Tủ bếp + Phòng khách</option>
+    </select>
+
+    <label class="lbl">Diện tích thi công</label>
+    <div class="range-wrap">
+      <div class="range-head">
+        <span>Kéo chọn m²</span>
+        <span id="intAreaLbl">70 m²</span>
+      </div>
+      <input type="range" id="intArea" min="20" max="200" step="5" value="70" oninput="calcInt()">
+    </div>
+
+    <label class="lbl">Chất liệu gỗ &amp; hoàn thiện</label>
+    <div class="chips" id="intMat">
+      <div class="chip on" data-min="1.6" data-max="2.2" data-name="MDF Lõi Xanh Chống Ẩm (Melamine)" onclick="pickMat(this)">
+        <span>MDF Lõi Xanh Chống Ẩm</span><span>Tiết kiệm</span>
+      </div>
+      <div class="chip" data-min="2.3" data-max="3.1" data-name="MDF Lõi Xanh + Cánh Acrylic / Laminate" onclick="pickMat(this)">
+        <span>Acrylic / Laminate An Cường</span><span>Bán chạy</span>
+      </div>
+      <div class="chip" data-min="3.3" data-max="4.6" data-name="Gỗ Tự Nhiên / Veneer Cao Cấp" onclick="pickMat(this)">
+        <span>Gỗ Tự Nhiên Kết Hợp</span><span>Cao cấp</span>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-sub">Khoảng dự toán tham khảo tại xưởng</div>
+      <div class="quote-val" id="intPrice">112 – 154 triệu VNĐ</div>
+      <div class="quote-note">Đã gồm dựng 3D &amp; lắp đặt · Khảo sát mặt bằng bóc tách chính xác</div>
+    </div>
+
+    <label class="lbl">Nội dung tạo sẵn gửi Zalo công ty</label>
+    <textarea id="intMsg" class="msg-preview" readonly></textarea>
+    <button class="btn-cta" onclick="copyMsg('intMsg','intToast')">Sao Chép &amp; Gửi Yêu Cầu Báo Giá Qua Zalo</button>
+    <div id="intToast" class="toast">Đã sao chép tin nhắn dự toán — chỉ việc dán gửi Zalo!</div>
+  </div>
+
+  <div id="tab-den" class="panel">
+    <label class="lbl">Dịch vụ bạn đang quan tâm</label>
+    <select id="denSvc" onchange="calcDen()">
+      <option value="implant">Trồng răng Implant (Trụ Hàn Quốc / Mỹ / Thụy Sĩ)</option>
+      <option value="braces">Niềng răng (Mắc cài Kim loại / Sứ / Trong suốt)</option>
+      <option value="crown">Bọc răng sứ thẩm mỹ / Dán Veneer</option>
+    </select>
+
+    <label class="lbl">Phân khúc / Gói lựa chọn</label>
+    <div class="chips" id="denTier">
+      <div class="chip dental on" data-min="12" data-max="16" data-name="Gói Tiêu chuẩn (Hàn Quốc)" onclick="pickDen(this)">
+        <span>Gói Tiêu chuẩn</span><span>12 – 16 tr</span>
+      </div>
+      <div class="chip dental" data-min="19" data-max="26" data-name="Gói Trung cấp (Mỹ / Pháp)" onclick="pickDen(this)">
+        <span>Gói Trung cấp</span><span>19 – 26 tr</span>
+      </div>
+      <div class="chip dental" data-min="29" data-max="36" data-name="Gói Cao cấp (Thụy Sĩ / Khay trong)" onclick="pickDen(this)">
+        <span>Gói Cao cấp</span><span>29 – 36 tr</span>
+      </div>
+    </div>
+
+    <label class="lbl">Số lượng răng / Khung giờ khám dự kiến</label>
+    <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:8px;">
+      <input type="number" id="denQty" min="1" max="16" value="1" oninput="calcDen()">
+      <select id="denSlot" onchange="calcDen()">
+        <option>Sáng (08:30 – 11:30)</option>
+        <option>Chiều (14:00 – 17:30)</option>
+        <option>Tối / Cuối tuần</option>
+      </select>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-sub">Ước tính chi phí tham khảo (Hỗ trợ trả góp 0%)</div>
+      <div class="quote-val dental" id="denPrice">12 – 16 triệu VNĐ</div>
+      <div class="quote-note">Miễn phí chụp phim &amp; bác sĩ tư vấn phác đồ trực tiếp</div>
+    </div>
+
+    <label class="lbl">Tin nhắn đặt lịch ưu tiên gửi Zalo phòng khám</label>
+    <textarea id="denMsg" class="msg-preview" readonly></textarea>
+    <button class="btn-cta dental" onclick="copyMsg('denMsg','denToast')">Sao Chép &amp; Đặt Lịch Khám Ưu Tiên Qua Zalo</button>
+    <div id="denToast" class="toast">Đã sao chép lịch hẹn — khách bấm dán gửi Zalo ngay!</div>
+  </div>
+
+  <div class="foot">
+    Bản Demo Giao Diện Tính Giá &amp; Chốt Khách Di Động Tải &lt;1s (Tài sản mẫu tự thiết kế 12/2026) · Lục Tuấn Nguyên · Zalo/SĐT: 0346 484 793
+  </div>
+</div>
+
+<script>
+  var curMat = { min: 1.6, max: 2.2, name: 'MDF Lõi Xanh Chống Ẩm (Melamine)' };
+  var curDen = { min: 12, max: 16, name: 'Gói Tiêu chuẩn (Hàn Quốc)' };
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active', 'dental'); });
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    if (id === 'den') btn.classList.add('dental');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function pickMat(el) {
+    document.querySelectorAll('#intMat .chip').forEach(function(c) { c.classList.remove('on'); });
+    el.classList.add('on');
+    curMat = { min: +el.dataset.min, max: +el.dataset.max, name: el.dataset.name };
+    calcInt();
+  }
+
+  function calcInt() {
+    var area = +document.getElementById('intArea').value;
+    var mult = +document.getElementById('intType').value;
+    var typeTxt = document.getElementById('intType').selectedOptions[0].text;
+    document.getElementById('intAreaLbl').textContent = area + ' m²';
+    var lo = Math.round(area * curMat.min * mult);
+    var hi = Math.round(area * curMat.max * mult);
+    document.getElementById('intPrice').textContent = lo + ' – ' + hi + ' triệu VNĐ';
+    document.getElementById('intMsg').value =
+      'Chào công ty, mình muốn xin báo giá chi tiết hạng mục: ' + typeTxt +
+      ', diện tích khoảng ' + area + ' m², vật liệu ' + curMat.name +
+      ' (dự toán nhanh trên web khoảng ' + lo + '–' + hi + ' triệu). Nhờ kỹ thuật tư vấn giúp mình lịch khảo sát nhé.';
+  }
+
+  function pickDen(el) {
+    document.querySelectorAll('#denTier .chip').forEach(function(c) { c.classList.remove('on'); });
+    el.classList.add('on');
+    curDen = { min: +el.dataset.min, max: +el.dataset.max, name: el.dataset.name };
+    calcDen();
+  }
+
+  function calcDen() {
+    var svcEl = document.getElementById('denSvc');
+    var svcTxt = svcEl.selectedOptions[0].text;
+    var qty = Math.max(1, +document.getElementById('denQty').value || 1);
+    var slot = document.getElementById('denSlot').value;
+    var mult = svcEl.value === 'braces' ? 1 : qty;
+    var lo = curDen.min * mult;
+    var hi = curDen.max * mult;
+    document.getElementById('denPrice').textContent = lo + ' – ' + hi + ' triệu VNĐ';
+    document.getElementById('denMsg').value =
+      'Chào phòng khám, mình cần đặt lịch tư vấn ' + svcTxt +
+      (svcEl.value === 'braces' ? '' : ' (' + qty + ' răng)') +
+      ', ' + curDen.name + ' (ước tính ' + lo + '–' + hi + ' triệu). Mình muốn khám khung giờ: ' + slot + '.';
+  }
+
+  function copyMsg(id, toastId) {
+    var el = document.getElementById(id);
+    el.select();
+    el.setSelectionRange(0, 999);
+    try { navigator.clipboard.writeText(el.value); } catch (e) { document.execCommand('copy'); }
+    var t = document.getElementById(toastId);
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 2600);
+  }
+
+  calcInt();
+  calcDen();
+</script>
+</body>
+</html>
