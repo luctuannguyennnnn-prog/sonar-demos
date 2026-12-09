@@ -287,7 +287,7 @@
       <div class="code-block" id="csvPreview"></div>
       <div class="btn-row">
         <button class="btn-sm" onclick="copyText('csvPreview', 'msg1')">Sao chép dòng Audit CSV</button>
-        <a class="btn-sm zalo" id="zaloLink" target="_blank" rel="noopener">Mở Zalo Xác Nhận Lịch</a>
+        <a class="btn-sm zalo" id="zaloLink">Gửi Demo Lịch Hẹn Qua Email</a>
         <span class="toast" id="msg1"></span>
       </div>
     </div>
@@ -340,7 +340,7 @@
 
   <div class="offer-footer">
     <strong>Trọn gói cài đặt 48h theo bảng giá thật của phòng khám: 1.490.000đ</strong> (Xem bản dựng riêng ưng ý mới thanh toán VietQR) | <strong>Gói theo dõi &amp; cập nhật trích dẫn AI Search: 490.000đ/tháng</strong>.<br>
-    Triển khai: <strong>Lục Tuấn Nguyên</strong> — TP.HCM | Zalo/SĐT: <strong>0346 484 793</strong>
+    Triển khai: <strong>Lục Tuấn Nguyên</strong> — TP.HCM | Email: <strong>luctuannguyennnnn@gmail.com</strong> | Gọi/SMS: <strong>0346 484 793</strong>
   </div>
 </div>
 
@@ -409,8 +409,8 @@ function createReceipt() {
   document.getElementById('recTime').textContent = now.toLocaleString('vi-VN');
   const csv = `consent_id,timestamp_iso,law_basis,customer_name,phone,service,estimated_range,consent_status\n"${recId}","${iso}","Dieu 38 Luat 91/2025/QH15","${name}","${phone}","${svcText}","${priceText}","OPT_IN_EXPLICIT"`;
   document.getElementById('csvPreview').textContent = csv;
-  const zaloMsg = encodeURIComponent(`Chào phòng khám, mình là ${name} (${phone}), muốn đặt lịch tư vấn dịch vụ: ${svcText} (ước tính ${priceText}). Mã xác nhận đồng ý: ${recId}.`);
-  document.getElementById('zaloLink').href = `https://zalo.me/0346484793?text=${zaloMsg}`;
+  const reqMsg = encodeURIComponent(`Chào phòng khám, mình là ${name} (${phone}), muốn đặt lịch tư vấn dịch vụ: ${svcText} (ước tính ${priceText}). Mã xác nhận đồng ý: ${recId}.`);
+  document.getElementById('zaloLink').href = `mailto:luctuannguyennnnn@gmail.com?subject=${encodeURIComponent('Demo Đặt Lịch Phòng Khám ' + recId)}&body=${reqMsg}`;
   document.getElementById('receiptBox').classList.add('show');
 }
 
