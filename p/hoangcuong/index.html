@@ -95,11 +95,21 @@
     <div class="toast" id="toast"></div>
 
     <div class="offer-box">
-      <strong>Bản dựng mẫu dành riêng cho Thiết Bị Công Nghiệp Hoàng Cường:</strong> Dữ liệu nhóm sản phẩm phía trên được lấy từ trang công khai <code>bulonhoangcuong.com</code>; đơn giá đang để mức mẫu để test nhập nhanh trên điện thoại.<br><br>
-      Cài trọn gói lên tên miền riêng + nhập full bảng mã hàng thật &amp; logo công ty: <strong>1.500.000đ</strong> (bàn giao 24h) hoặc <strong>2.500.000đ</strong> (kèm tối ưu tìm kiếm AI <code>/llms.txt</code>). <em>Chạy thử ưng ý mới thanh toán.</em>
+      <strong>Bản dựng mẫu dành riêng cho Thiết Bị Công Nghiệp Hoàng Cường:</strong> Nhóm hàng phía trên được trích từ trang công khai <code>bulonhoangcuong.com</code>; đơn giá đang để mức mẫu để test nhập nhanh trên điện thoại.<br><br>
+      <strong>2 gói làm đứt — Test chạy ổn mới chuyển khoản:</strong><br>
+      • <strong>490.000đ (Gói Khởi Động 24h):</strong> Gắn logo + 30 mã hàng thật, xuất PDF A4 chạy link riêng ngay trên điện thoại.<br>
+      • <strong>1.490.000đ (Trọn gói Tên miền + AI Search):</strong> Gắn thẳng lên <code>bulonhoangcuong.com</code>, full bảng giá + file <code>/llms.txt</code>.<br>
+      <div style="margin-top:8px;">
+        <select id="orderTier" style="margin-bottom:6px;padding:6px 8px;font-size:12px;">
+          <option value="Goi Khoi Dong 490.000d (24h)">Chọn gói: 490.000đ — Gói Khởi Động 24h</option>
+          <option value="Goi Tron Goi 1.490.000d (Ten mien + AI Search)">Chọn gói: 1.490.000đ — Gắn tên miền + AI Search</option>
+        </select>
+        <input type="text" id="orderContact" placeholder="Email hoặc SĐT của anh/chị (không bắt buộc)" style="padding:6px 8px;font-size:12px;">
+      </div>
       <div class="offer-links">
-        <a href="tel:0346484793">Gọi/SMS: 0346 484 793</a>
-        <a href="mailto:luctuannguyennnnn@gmail.com?subject=Trien%20khai%20Web%20Bao%20Gia%20-bulonhoangcuong.com">Email đặt triển khai</a>
+        <a href="javascript:void(0)" onclick="orderByEmail()">Đặt làm ngay qua Email (0đ cọc)</a>
+        <a href="javascript:void(0)" onclick="copyOrder()" style="background:#0f766e;">Chép tin nhắn đặt làm</a>
+        <a href="tel:0346484793" style="background:#334155;">Hotline nhận cuộc gọi: 0346 484 793</a>
       </div>
     </div>
   </div>
@@ -157,10 +167,9 @@
 
 <script>
 const ITEMS = [
-    { code: 'IND14-01', name: 'Bulong, ốc vít', unit: 'Hộp / Bộ', price: 950000, qty: 2 },
-    { code: 'IND14-02', name: 'Thiết bị công nghiệp điện', unit: 'Hộp / Bộ', price: 950000, qty: 1 },
-    { code: 'IND14-03', name: 'Thép V - Thép hộp', unit: 'Hộp / Bộ', price: 950000, qty: 1 },
-    { code: 'IND14-04', name: 'Đai ốc các loại', unit: 'Hộp / Bộ', price: 950000, qty: 1 }
+    { code: 'IND14-01', name: 'Danh mục chính 1 — Bu lông, ốc vít inox & vật tư liên kết công nghiệp', unit: 'Hộp / Bộ', price: 950000, qty: 2 },
+    { code: 'IND14-02', name: 'Danh mục chính 2 — Theo yêu cầu kỹ thuật (bulonhoangcuong.com)', unit: 'Hộp / Bộ', price: 950000, qty: 1 },
+    { code: 'IND14-03', name: 'Dịch vụ giao hàng & bảo hành tận nơi', unit: 'Hộp / Bộ', price: 950000, qty: 1 }
   ];
 
 function fmt(n) { return Math.round(n).toLocaleString('vi-VN') + 'đ'; }
@@ -242,6 +251,25 @@ function copySummary() {
     const t = document.getElementById('toast');
     t.textContent = 'Đã sao chép báo giá để gửi qua SMS hoặc Email!';
     setTimeout(() => { t.textContent = ''; }, 2500);
+  });
+}
+
+function orderByEmail() {
+  const tier = document.getElementById('orderTier').value;
+  const contact = (document.getElementById('orderContact').value || '').trim();
+  const subj = `Dat trien khai Web Bao Gia - bulonhoangcuong.com (${tier})`;
+  const body = `Chao em Nguyen,\nBen Thiết Bị Công Nghiệp Hoàng Cường (bulonhoangcuong.com) muon dat ${tier}.\nLien he lai cho toi qua: ${contact || '(reply email nay)'}\nXac nhan: 0d coc, test chay on moi thanh toan.`;
+  window.location.href = `mailto:luctuannguyennnnn@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+
+function copyOrder() {
+  const tier = document.getElementById('orderTier').value;
+  const contact = (document.getElementById('orderContact').value || '').trim();
+  const txt = `Dat trien khai Web Bao Gia cho Thiết Bị Công Nghiệp Hoàng Cường (bulonhoangcuong.com) - ${tier}. Lien he: ${contact || 'email nay'} (0d coc, test chay on moi thanh toan).`;
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = 'Đã chép nội dung đặt làm — gửi về luctuannguyennnnn@gmail.com hoặc gọi 0346 484 793!';
+    setTimeout(() => { t.textContent = ''; }, 3000);
   });
 }
 

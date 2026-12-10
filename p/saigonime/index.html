@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mẫu Web Báo Giá PDF 10 Giây — Thiết Bị Công Nghiệp Sài Gòn</title>
+<style>
+  :root { --bg:#eef2f6; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --navy:#1e3a8a; --accent:#0284c7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; padding:16px; }
+  .layout { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:390px 1fr; gap:16px; align-items:start; }
+  @media (max-width:880px) { .layout { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid #e2e8f0; border-radius:14px; padding:16px; box-shadow:0 8px 24px rgba(15,23,42,0.06); }
+  .hdr { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:14px; border-radius:10px; margin-bottom:14px; }
+  .hdr .tag { font-size:11px; font-weight:700; opacity:0.85; text-transform:uppercase; letter-spacing:.4px; }
+  .hdr h1 { font-size:16px; font-weight:800; margin-top:3px; }
+  .lbl { display:block; font-size:12px; font-weight:700; color:#334155; margin:10px 0 4px; }
+  select, input[type="text"], input[type="number"] { width:100%; padding:7px 9px; border:1.5px solid var(--line); border-radius:8px; font-size:12.5px; background:#fff; }
+  .sku-item { padding:9px 0; border-bottom:1px dashed #e2e8f0; font-size:12.5px; }
+  .sku-item:last-child { border-bottom:0; }
+  .sku-name { font-weight:700; color:#0f172a; margin-bottom:5px; }
+  .sku-inputs { display:grid; grid-template-columns:1fr 78px; gap:8px; }
+  .mini-lbl { font-size:10.5px; color:var(--muted); margin-bottom:2px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .btn { border:0; border-radius:9px; padding:10px 12px; font-size:13px; font-weight:800; cursor:pointer; }
+  .btn-print { background:var(--navy); color:#fff; }
+  .btn-copy { background:#0284c7; color:#fff; }
+  .toast { font-size:12px; color:#15803d; font-weight:700; margin-top:6px; min-height:16px; }
+  .offer-box { margin-top:12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:12px; font-size:12px; color:#0c4a6e; }
+  .offer-box strong { color:#0369a1; }
+  .offer-links { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .offer-links a { display:inline-block; background:#0369a1; color:#fff; text-decoration:none; font-weight:700; font-size:11.5px; padding:6px 10px; border-radius:7px; }
+  .paper { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:26px; box-shadow:0 10px 28px rgba(15,23,42,0.08); }
+  .doc-top { display:flex; justify-content:space-between; gap:16px; border-bottom:2px solid var(--navy); padding-bottom:14px; margin-bottom:16px; flex-wrap:wrap; }
+  .seller h2 { font-size:17px; color:var(--navy); font-weight:900; }
+  .seller p { font-size:12px; color:var(--muted); margin-top:3px; }
+  .doc-meta { text-align:right; font-size:12px; color:#334155; }
+  .doc-meta .title { font-size:20px; font-weight:900; color:var(--navy); }
+  .buyer-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:12.5px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:14px; }
+  th { background:#f1f5f9; color:#1e293b; text-align:left; padding:8px; border-bottom:1.5px solid #94a3b8; font-size:11.5px; }
+  td { padding:8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .totals { margin-left:auto; width:300px; max-width:100%; font-size:13px; }
+  .t-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed #e2e8f0; }
+  .t-row.grand { font-size:16px; font-weight:900; color:var(--navy); border-top:2px solid var(--navy); border-bottom:0; padding-top:8px; margin-top:4px; }
+  .terms { margin-top:16px; padding:10px 12px; background:#f8fafc; border-left:3px solid var(--navy); font-size:12px; color:#334155; }
+  .signs { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:26px; text-align:center; font-size:12px; color:#475569; }
+  .signs .role { font-weight:800; color:#0f172a; margin-bottom:46px; }
+  @media print {
+    body { background:#fff; padding:0; }
+    .layout { display:block; max-width:100%; }
+    .panel { display:none !important; }
+    .paper { border:0; box-shadow:none; padding:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="panel">
+    <div class="hdr">
+      <div class="tag">DỰNG RIÊNG CHO thietbicongnghiepsaigon.vn</div>
+      <h1>Web App Báo Giá PDF 10 Giây</h1>
+    </div>
+
+    <label class="lbl">Khách hàng nhận báo giá</label>
+    <input type="text" id="buyerName" value="Công ty TNHH Đối Tác Sản Xuất (Mẫu)" oninput="renderQuote()">
+
+    <label class="lbl">Hạng mục / Dự án</label>
+    <input type="text" id="projectName" value="Báo giá cung cấp & lắp đặt tháng 12/2026" oninput="renderQuote()">
+
+    <label class="lbl">Hạng mục trích trực tiếp từ thietbicongnghiepsaigon.vn (Sửa giá & SL thực tế)</label>
+    <div id="skuList"></div>
+
+    <div class="row2">
+      <div>
+        <label class="lbl">Chiết khấu (%)</label>
+        <input type="number" id="discPct" min="0" max="40" value="0" oninput="renderQuote()">
+      </div>
+      <div>
+        <label class="lbl">VAT (%)</label>
+        <select id="vatPct" onchange="renderQuote()">
+          <option value="8" selected>VAT 8%</option>
+          <option value="10">VAT 10%</option>
+          <option value="0">0% (Không VAT)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-print" onclick="window.print()">In / Xuất PDF A4</button>
+      <button class="btn btn-copy" onclick="copySummary()">Chép tóm tắt SMS/Email</button>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <div class="offer-box">
+      <strong>Bản dựng mẫu dành riêng cho Thiết Bị Công Nghiệp Sài Gòn:</strong> Nhóm hàng phía trên được trích từ trang công khai <code>thietbicongnghiepsaigon.vn</code>; đơn giá đang để mức mẫu để test nhập nhanh trên điện thoại.<br><br>
+      <strong>2 gói làm đứt — Test chạy ổn mới chuyển khoản:</strong><br>
+      • <strong>490.000đ (Gói Khởi Động 24h):</strong> Gắn logo + 30 mã hàng thật, xuất PDF A4 chạy link riêng ngay trên điện thoại.<br>
+      • <strong>1.490.000đ (Trọn gói Tên miền + AI Search):</strong> Gắn thẳng lên <code>thietbicongnghiepsaigon.vn</code>, full bảng giá + file <code>/llms.txt</code>.<br>
+      <div style="margin-top:8px;">
+        <select id="orderTier" style="margin-bottom:6px;padding:6px 8px;font-size:12px;">
+          <option value="Goi Khoi Dong 490.000d (24h)">Chọn gói: 490.000đ — Gói Khởi Động 24h</option>
+          <option value="Goi Tron Goi 1.490.000d (Ten mien + AI Search)">Chọn gói: 1.490.000đ — Gắn tên miền + AI Search</option>
+        </select>
+        <input type="text" id="orderContact" placeholder="Email hoặc SĐT của anh/chị (không bắt buộc)" style="padding:6px 8px;font-size:12px;">
+      </div>
+      <div class="offer-links">
+        <a href="javascript:void(0)" onclick="orderByEmail()">Đặt làm ngay qua Email (0đ cọc)</a>
+        <a href="javascript:void(0)" onclick="copyOrder()" style="background:#0f766e;">Chép tin nhắn đặt làm</a>
+        <a href="tel:0346484793" style="background:#334155;">Hotline nhận cuộc gọi: 0346 484 793</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper">
+    <div class="doc-top">
+      <div class="seller">
+        <h2>Thiết Bị Công Nghiệp Sài Gòn</h2>
+        <p>Cung Cấp Các Loại Thiết Bị Công Nghiệp Tại TP. Hồ Chí Minh</p>
+        <p>Website: thietbicongnghiepsaigon.vn · Hotline: Liên hệ website · Email: saigonime.jsc@gmail.com</p>
+      </div>
+      <div class="doc-meta">
+        <div class="title">BẢNG BÁO GIÁ</div>
+        <div>Số: BG-1226-01 · Ngày: 10/12/2026</div>
+        <div>Hiệu lực báo giá: 15 ngày</div>
+      </div>
+    </div>
+
+    <div class="buyer-box">
+      <strong>Kính gửi:</strong> <span id="outBuyer"></span><br>
+      <strong>Nội dung:</strong> <span id="outProj"></span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã / Hạng mục sản phẩm</th>
+          <th>ĐVT</th>
+          <th class="num">SL</th>
+          <th class="num">Đơn giá (VNĐ)</th>
+          <th class="num">Thành tiền (VNĐ)</th>
+        </tr>
+      </thead>
+      <tbody id="quoteBody"></tbody>
+    </table>
+
+    <div class="totals">
+      <div class="t-row"><span>Cộng tiền hàng:</span><strong id="subTotal">0đ</strong></div>
+      <div class="t-row"><span>Chiết khấu (<span id="outDiscPct">0</span>%):</span><strong id="discVal">0đ</strong></div>
+      <div class="t-row"><span>Thuế GTGT (<span id="outVatPct">8</span>%):</span><strong id="vatVal">0đ</strong></div>
+      <div class="t-row grand"><span>TỔNG THANH TOÁN:</span><span id="grandTotal">0đ</span></div>
+    </div>
+
+    <div class="terms">
+      <strong>Ghi chú &amp; điều khoản:</strong> Báo giá mẫu phục vụ kiểm thử luồng xuất PDF A4 nhanh trong 10 giây cho đội ngũ kinh doanh Thiết Bị Công Nghiệp Sài Gòn. Giao hàng &amp; bảo hành theo thỏa thuận hợp đồng.
+    </div>
+
+    <div class="signs">
+      <div><div class="role">XÁC NHẬN BÊN MUA</div><div>(Ký &amp; ghi rõ họ tên)</div></div>
+      <div><div class="role">ĐẠI DIỆN Thiết Bị Công Nghiệp Sài Gòn</div><div>(Ký, đóng dấu &amp; gửi PDF qua Email)</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+    { code: 'IND01-01', name: 'Danh mục chính 1 — Thiết bị cơ khí, dụng cụ cắt gọt & vật tư công nghiệp', unit: 'Bộ / Cái', price: 2800000, qty: 2 },
+    { code: 'IND01-02', name: 'Danh mục chính 2 — Theo yêu cầu kỹ thuật (thietbicongnghiepsaigon.vn)', unit: 'Bộ / Cái', price: 2800000, qty: 1 },
+    { code: 'IND01-03', name: 'Dịch vụ giao hàng & bảo hành tận nơi', unit: 'Bộ / Cái', price: 2800000, qty: 1 }
+  ];
+
+function fmt(n) { return Math.round(n).toLocaleString('vi-VN') + 'đ'; }
+
+function initForm() {
+  const box = document.getElementById('skuList');
+  box.innerHTML = '';
+  ITEMS.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'sku-item';
+    row.innerHTML = `
+      <div class="sku-name">${it.code} — ${it.name}</div>
+      <div class="sku-inputs">
+        <div>
+          <div class="mini-lbl">Đơn giá mẫu (VNĐ/${it.unit})</div>
+          <input type="number" min="0" step="10000" value="${it.price}" oninput="updateField(${idx}, 'price', this.value)">
+        </div>
+        <div>
+          <div class="mini-lbl">SL</div>
+          <input type="number" min="0" value="${it.qty}" oninput="updateField(${idx}, 'qty', this.value)">
+        </div>
+      </div>
+    `;
+    box.appendChild(row);
+  });
+  renderQuote();
+}
+
+function updateField(idx, field, val) {
+  ITEMS[idx][field] = Math.max(0, Number(val) || 0);
+  renderQuote();
+}
+
+function renderQuote() {
+  document.getElementById('outBuyer').textContent = document.getElementById('buyerName').value;
+  document.getElementById('outProj').textContent = document.getElementById('projectName').value;
+  const discPct = Math.max(0, Math.min(40, Number(document.getElementById('discPct').value) || 0));
+  const vatPct = Number(document.getElementById('vatPct').value) || 0;
+
+  const tbody = document.getElementById('quoteBody');
+  tbody.innerHTML = '';
+  let stt = 0, sub = 0;
+  ITEMS.forEach(it => {
+    if (it.qty <= 0) return;
+    stt++;
+    const lineTotal = it.qty * it.price;
+    sub += lineTotal;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${stt}</td>
+      <td><strong>${it.code}</strong><br>${it.name}</td>
+      <td>${it.unit}</td>
+      <td class="num">${it.qty.toLocaleString('vi-VN')}</td>
+      <td class="num">${fmt(it.price)}</td>
+      <td class="num"><strong>${fmt(lineTotal)}</strong></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const disc = sub * (discPct / 100);
+  const afterDisc = sub - disc;
+  const vat = afterDisc * (vatPct / 100);
+  const grand = afterDisc + vat;
+
+  document.getElementById('subTotal').textContent = fmt(sub);
+  document.getElementById('outDiscPct').textContent = discPct;
+  document.getElementById('discVal').textContent = '-' + fmt(disc);
+  document.getElementById('outVatPct').textContent = vatPct;
+  document.getElementById('vatVal').textContent = fmt(vat);
+  document.getElementById('grandTotal').textContent = fmt(grand);
+}
+
+function copySummary() {
+  const buyer = document.getElementById('buyerName').value;
+  const lines = ITEMS.filter(i => i.qty > 0).map(i => `- ${i.name} (${i.qty} ${i.unit}): ${fmt(i.qty * i.price)}`);
+  const grand = document.getElementById('grandTotal').textContent;
+  const msg = `BÁO GIÁ Thiết Bị Công Nghiệp Sài Gòn gửi ${buyer}\n${lines.join('\n')}\nTổng thanh toán: ${grand}\nHotline: Liên hệ website`;
+  navigator.clipboard.writeText(msg).then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = 'Đã sao chép báo giá để gửi qua SMS hoặc Email!';
+    setTimeout(() => { t.textContent = ''; }, 2500);
+  });
+}
+
+function orderByEmail() {
+  const tier = document.getElementById('orderTier').value;
+  const contact = (document.getElementById('orderContact').value || '').trim();
+  const subj = `Dat trien khai Web Bao Gia - thietbicongnghiepsaigon.vn (${tier})`;
+  const body = `Chao em Nguyen,\nBen Thiết Bị Công Nghiệp Sài Gòn (thietbicongnghiepsaigon.vn) muon dat ${tier}.\nLien he lai cho toi qua: ${contact || '(reply email nay)'}\nXac nhan: 0d coc, test chay on moi thanh toan.`;
+  window.location.href = `mailto:luctuannguyennnnn@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+
+function copyOrder() {
+  const tier = document.getElementById('orderTier').value;
+  const contact = (document.getElementById('orderContact').value || '').trim();
+  const txt = `Dat trien khai Web Bao Gia cho Thiết Bị Công Nghiệp Sài Gòn (thietbicongnghiepsaigon.vn) - ${tier}. Lien he: ${contact || 'email nay'} (0d coc, test chay on moi thanh toan).`;
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = 'Đã chép nội dung đặt làm — gửi về luctuannguyennnnn@gmail.com hoặc gọi 0346 484 793!';
+    setTimeout(() => { t.textContent = ''; }, 3000);
+  });
+}
+
+initForm();
+</script>
+</body>
+</html>
